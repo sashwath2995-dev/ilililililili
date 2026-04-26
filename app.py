@@ -256,7 +256,7 @@ def auto_region_info():
 
     try:
         region_api = f"http://217.160.125.125:14965/region?uid={uid}"
-        r = httpx.get(region_api, timeout=10)
+        r = httpx.get(region_api, timeout=4)
 
         if r.status_code != 200:
             return jsonify({"error": "Region API failed"}), 500
@@ -294,7 +294,7 @@ def refresh_tokens_endpoint():
         return jsonify({'error': str(e)}),500
 
 
-# === Background Thread (Render Safe) ===
+# ========= Background Thread (Render Safe) =========
 async def startup():
     await initialize_tokens()
     asyncio.create_task(refresh_tokens_periodically())
